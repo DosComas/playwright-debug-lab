@@ -1,0 +1,30 @@
+{
+  "name": "pw-flaky-lab",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "stress": "playwright test --repeat-each=100 -x --retries 0",
+    "check": "concurrently -n \"PRETTIER,ESLINT,TSC\" -c \"cyan,magenta,green\" \"prettier --check . --log-level warn\" \"eslint . --max-warnings=0\" \"tsc --noEmit\"",
+    "fix": "concurrently -m 1 -n \"ESLINT,PRETTIER\" -c \"magenta,cyan\" \"eslint . --fix\" \"prettier --write --list-different .\""
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6",
+    "concurrently": "^10.0.7",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-playwright": "^2.12.2",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

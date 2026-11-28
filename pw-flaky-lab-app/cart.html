@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>STORE</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="cart.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <button popovertarget="menu" data-testid="open-menu">Open Menu</button>
+      <span class="user-name" data-testid="user-name" hidden></span>
+      <div class="header-right">
+        <a href="/orders.html" data-testid="orders-link" hidden>Orders</a>
+        <a href="/cart.html" data-testid="shopping-cart-link"
+          >Cart <span class="badge" data-testid="shopping-cart-badge" hidden></span
+        ></a>
+      </div>
+    </header>
+    <nav id="menu" popover>
+      <a href="/" data-testid="login-sidebar-link" hidden>Login</a>
+      <a href="/logout" data-testid="logout-sidebar-link" hidden>Logout</a>
+    </nav>
+
+    <div class="toolbar">
+      <h1 data-testid="title">Your Cart</h1>
+      <a href="/inventory.html" class="continue" data-testid="continue-shopping"
+        >← Continue Shopping</a
+      >
+    </div>
+    <main class="cart-layout">
+      <section>
+        <div
+          id="cart-loading"
+          class="cart-skeleton"
+          data-testid="cart-loading"
+          role="status"
+          aria-label="Loading your cart"
+        >
+          <div class="sk-cart-row">
+            <div class="sk-thumb"></div>
+            <div class="sk-lines">
+              <div class="sk-line"></div>
+              <div class="sk-line short"></div>
+            </div>
+          </div>
+          <div class="sk-cart-row">
+            <div class="sk-thumb"></div>
+            <div class="sk-lines">
+              <div class="sk-line"></div>
+              <div class="sk-line short"></div>
+            </div>
+          </div>
+        </div>
+        <ul id="cart-list"></ul>
+        <div id="cart-empty" class="cart-empty" data-testid="cart-empty" hidden>
+          <div class="cart-empty-icon">🛒</div>
+          <p>Your cart is empty.</p>
+        </div>
+      </section>
+
+      <aside id="cart-summary" class="summary" data-testid="cart-summary" hidden>
+        <h3>Order Summary</h3>
+        <div class="summary-row summary-total">
+          <span>Total (<span id="summary-count">0</span> items)</span
+          ><span id="total" data-testid="cart-total">$0.00</span>
+        </div>
+        <button id="place-order" class="place-order" data-testid="place-order" hidden>
+          Place Order
+        </button>
+      </aside>
+    </main>
+  </body>
+</html>

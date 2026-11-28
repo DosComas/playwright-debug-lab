@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/.auth/
+
+# Local secrets
+.env
+
+# VS Code: share only project-wide settings
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json

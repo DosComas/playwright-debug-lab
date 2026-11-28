@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>STORE</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="login.js" defer></script>
+  </head>
+  <body>
+    <form class="login" id="login-form">
+      <h2>STORE</h2>
+      <input
+        name="username"
+        placeholder="Username"
+        data-testid="username"
+        autocomplete="username"
+        required
+      />
+      <input
+        name="password"
+        type="password"
+        placeholder="Password"
+        data-testid="password"
+        autocomplete="current-password"
+        required
+      />
+      <p class="error" data-testid="login-error" role="alert" hidden></p>
+      <button type="submit" data-testid="login-button">Login</button>
+      <a href="/inventory.html" class="continue" data-testid="continue-as-guest"
+        >Continue as Guest</a
+      >
+    </form>
+  </body>
+</html>

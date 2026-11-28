@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>STORE</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="cart.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <button popovertarget="menu" data-testid="open-menu">Open Menu</button>
+      <span class="user-name" data-testid="user-name" hidden></span>
+      <div class="header-right">
+        <a href="/orders.html" data-testid="orders-link" hidden>Orders</a>
+        <a href="/cart.html" data-testid="shopping-cart-link"
+          >Cart <span class="badge" data-testid="shopping-cart-badge" hidden></span
+        ></a>
+      </div>
+    </header>
+    <nav id="menu" popover>
+      <a href="/" data-testid="login-sidebar-link" hidden>Login</a>
+      <a href="/logout" data-testid="logout-sidebar-link" hidden>Logout</a>
+    </nav>
+
+    <div class="toolbar">
+      <h1 data-testid="title">Order History</h1>
+      <a href="/inventory.html" class="continue" data-testid="continue-shopping"
+        >← Continue Shopping</a
+      >
+    </div>
+
+    <main class="orders">
+      <p id="orders-status" data-testid="orders-status" role="status" hidden></p>
+
+      <div
+        id="orders-loading"
+        class="orders-skeleton"
+        data-testid="orders-loading"
+        role="status"
+        aria-label="Loading orders"
+      >
+        <div class="sk-row sk-head"><div class="sk-line"></div></div>
+        <div class="sk-row"><div class="sk-line"></div></div>
+        <div class="sk-row"><div class="sk-line"></div></div>
+        <div class="sk-row"><div class="sk-line"></div></div>
+        <div class="sk-row"><div class="sk-line"></div></div>
+        <div class="sk-row"><div class="sk-line"></div></div>
+        <div class="sk-row"><div class="sk-line"></div></div>
+      </div>
+      <p id="order-label" class="order-label" data-testid="order-label" hidden></p>
+      <table id="orders-table" class="orders-table" data-testid="orders-table" hidden>
+        <thead>
+          <tr id="orders-head"></tr>
+        </thead>
+        <tbody id="orders-body"></tbody>
+      </table>
+    </main>
+  </body>
+</html>

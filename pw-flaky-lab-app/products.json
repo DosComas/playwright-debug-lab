@@ -1,0 +1,58 @@
+[
+  {
+    "id": "backpack",
+    "name": "Backpack",
+    "description": "Carry all the things with this sleek, streamlined pack. Water-resistant and with a padded laptop sleeve.",
+    "price": 29.99,
+    "image": "🎒"
+  },
+  {
+    "id": "bike-light",
+    "name": "Bike Light",
+    "description": "A red light isn't the desired state in testing, but it sure helps when riding your bike at night. Battery included.",
+    "price": 9.99,
+    "image": "🚲"
+  },
+  {
+    "id": "bolt-t-shirt",
+    "name": "Bolt T-Shirt",
+    "description": "Soft, comfortable cotton tee with a bold lightning print. Machine washable and built to last.",
+    "price": 15.99,
+    "image": "👕"
+  },
+  {
+    "id": "fleece-jacket",
+    "name": "Fleece Jacket",
+    "description": "A midweight quarter-zip fleece jacket, warm enough for chilly mornings and light enough for the office.",
+    "price": 49.99,
+    "image": "🧥"
+  },
+  {
+    "id": "onesie",
+    "name": "Onesie",
+    "description": "Rib snap infant onesie for the junior tester in your family. Reinforced 3-snap bottom closure.",
+    "price": 7.99,
+    "image": "👶"
+  },
+  {
+    "id": "coffee-mug",
+    "name": "Coffee Mug",
+    "description": "Ceramic 12 oz mug that keeps your coffee warm through long test runs. Dishwasher and microwave safe.",
+    "price": 12.99,
+    "image": "☕"
+  },
+  {
+    "id": "baseball-cap",
+    "name": "Baseball Cap",
+    "description": "Classic six-panel cap with an adjustable strap. Breathable cotton twill for all-day comfort.",
+    "price": 19.99,
+    "image": "🧢"
+  },
+  {
+    "id": "water-bottle",
+    "name": "Water Bottle",
+    "description": "Insulated stainless steel bottle that keeps drinks cold for 24 hours or hot for 12. Leak-proof lid.",
+    "price": 24.99,
+    "image": "🍶"
+  }
+]

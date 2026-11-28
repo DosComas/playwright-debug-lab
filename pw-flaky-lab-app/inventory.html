@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>STORE</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="cart.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <button popovertarget="menu" data-testid="open-menu">Open Menu</button>
+      <span class="user-name" data-testid="user-name" hidden></span>
+      <div class="header-right">
+        <a href="/orders.html" data-testid="orders-link" hidden>Orders</a>
+        <a href="/cart.html" data-testid="shopping-cart-link"
+          >Cart <span class="badge" data-testid="shopping-cart-badge" hidden></span
+        ></a>
+      </div>
+    </header>
+    <nav id="menu" popover>
+      <a href="/" data-testid="login-sidebar-link" hidden>Login</a>
+      <a href="/logout" data-testid="logout-sidebar-link" hidden>Logout</a>
+    </nav>
+
+    <div class="toolbar">
+      <h1 data-testid="title">Products</h1>
+      <div class="search">
+        <input
+          id="search"
+          type="search"
+          placeholder="Search products…"
+          aria-label="Search products"
+          data-testid="search"
+          autocomplete="off"
+        />
+      </div>
+    </div>
+    <p
+      id="search-count"
+      class="search-count"
+      data-testid="search-count"
+      aria-live="polite"
+    ></p>
+    <p id="products-status" data-testid="products-status" hidden></p>
+
+    <ul
+      id="products-loading"
+      class="product-grid"
+      data-testid="products-loading"
+      role="status"
+      aria-label="Loading products"
+    >
+      <li class="skeleton">
+        <div class="sk-image"></div>
+        <div class="sk-line"></div>
+        <div class="sk-line short"></div>
+        <div class="sk-line price"></div>
+      </li>
+      <li class="skeleton">
+        <div class="sk-image"></div>
+        <div class="sk-line"></div>
+        <div class="sk-line short"></div>
+        <div class="sk-line price"></div>
+      </li>
+      <li class="skeleton">
+        <div class="sk-image"></div>
+        <div class="sk-line"></div>
+        <div class="sk-line short"></div>
+        <div class="sk-line price"></div>
+      </li>
+      <li class="skeleton">
+        <div class="sk-image"></div>
+        <div class="sk-line"></div>
+        <div class="sk-line short"></div>
+        <div class="sk-line price"></div>
+      </li>
+    </ul>
+
+    <ul id="product-list" class="product-grid" data-testid="inventory-list"></ul>
+  </body>
+</html>
