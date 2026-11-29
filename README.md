@@ -7,7 +7,7 @@ in three kinds:
 
 - **Flaky:** pass most of the time, but fail now and then.
 - **Broken:** fail every time.
-- **Unfinished:** marked `test.fixme` and not written yet.
+- **Unfinished:** describe the goal and steps in comments, but the code is missing.
 
 Your job is to find out why each one fails and fix it properly.
 
