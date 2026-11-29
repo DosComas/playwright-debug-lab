@@ -482,9 +482,10 @@ li.cart-item {
   width: 100%;
   border-collapse: collapse;
   background: var(--card);
-  border: 1px solid var(--border);
+  border: 1px solid #d1d5db;
   border-radius: 12px;
   overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
 .orders-table th,
 .orders-table td {
@@ -492,16 +493,23 @@ li.cart-item {
   text-align: left;
 }
 .orders-table th {
-  background: var(--bg);
-  color: var(--muted);
+  background: #e6ebf1;
+  color: #374151;
+  border-bottom: 1px solid #d1d5db;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 .orders-table tr + tr td,
 .orders-table tbody tr td {
   border-top: 1px solid var(--border);
+}
+.orders-table tbody tr:nth-child(even) td {
+  background: #fafbfc;
+}
+.orders-table tbody tr:hover td {
+  background: #f0fdf6;
 }
 
 .orders-skeleton {

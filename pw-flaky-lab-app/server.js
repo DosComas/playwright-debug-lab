@@ -27,7 +27,7 @@ const LOGIN_DELAY = [100, 300];
 
 const ORDER_HISTORY_DELAY = [100, 500];
 
-const ORDER_NUMBERS = ['#1041', '#1042', '#1043', '#1044', '#1045', '#1046'];
+const ORDER_COUNT = 6;
 const ORDER_STATUSES = ['Delivered', 'Shipped', 'Processing', 'Returned', 'Cancelled'];
 const PAYMENT_METHODS = ['Visa', 'Mastercard', 'PayPal', 'Apple Pay'];
 const OTHER_ORDER_COLUMNS = ['Date', 'Items', 'Total', 'Status', 'Payment'];
@@ -35,20 +35,28 @@ const OTHER_ORDER_COLUMNS = ['Date', 'Items', 'Total', 'Status', 'Payment'];
 const randomInt = (/** @type {number} */ min, /** @type {number} */ max) =>
   min + Math.floor(Math.random() * (max - min + 1));
 
+/** Unique random order numbers, sorted ascending, so the last one is the latest order. */
+function randomOrderNumbers(/** @type {number} */ count) {
+  const numbers = new Set();
+  while (numbers.size < count) numbers.add(randomInt(1000, 9999));
+  return [...numbers].sort((a, b) => a - b).map((n) => `#${n}`);
+}
+
 function generateOrderHistory() {
   const products = readProducts();
+  const orderNumbers = randomOrderNumbers(ORDER_COUNT);
   const date = new Date();
   date.setDate(date.getDate() - randomInt(0, 5));
 
   const orders = [];
-  for (let i = ORDER_NUMBERS.length - 1; i >= 0; i--) {
+  for (let i = orderNumbers.length - 1; i >= 0; i--) {
     const items = randomInt(1, 4);
     let total = 0;
     for (let n = 0; n < items; n++)
       total += products[randomInt(0, products.length - 1)].price;
 
     orders.unshift({
-      order: ORDER_NUMBERS[i],
+      order: orderNumbers[i],
       date: date.toLocaleDateString('en-US', {
         month: 'short',
         day: 'numeric',
