@@ -13,7 +13,7 @@
   "explorer.fileNesting.enabled": true,
   "explorer.fileNesting.expand": false,
   "explorer.fileNesting.patterns": {
-    "package.json": "package-lock.json, tsconfig.json, eslint.config.mjs, .prettierrc, .gitignore",
+    "package.json": "package-lock.json, tsconfig.json, eslint.config.mjs, .prettierrc, .npmrc",
     "playwright.config.ts": ".env, .env.example"
   },
 
