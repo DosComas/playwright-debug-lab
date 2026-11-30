@@ -81,14 +81,14 @@ test.describe('logged in', () => {
       'Thank you for your order!',
     );
   });
-});
 
-test('orders', async ({ page }) => {
-  await page.getByTestId('open-menu').click();
-  await page.getByTestId('orders-sidebar-link').click();
+  test('orders', async ({ page }) => {
+    await page.getByTestId('open-menu').click();
+    await page.getByTestId('orders-sidebar-link').click();
 
-  // Goal: the latest order summary at the top matches its row in the table.
-  // 1. Read the latest order number and total from the summary.
-  // 2. Find that order's row in the table and its TOTAL cell.
-  // 3. Assert the table total equals the summary total.
+    // Goal: the latest order summary at the top matches its row in the table.
+    // 1. Read the latest order number and total from the summary.
+    // 2. Find that order's row in the table and its TOTAL cell.
+    // 3. Assert the table total equals the summary total.
+  });
 });
