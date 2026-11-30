@@ -25,7 +25,7 @@
   },
 
   "search.exclude": {
-    "**/pw-flaky-lab-app/**": true,
+    "**/store/**": true,
     "**/__snapshots__/**": true,
     "**/test-results/**": true,
     "**/playwright-report/**": true,
@@ -34,7 +34,7 @@
   },
 
   "files.watcherExclude": {
-    "**/pw-flaky-lab-app/**": true,
+    "**/store/**": true,
     "**/__snapshots__/**": true,
     "**/test-results/**": true,
     "**/playwright-report/**": true,

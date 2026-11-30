@@ -280,36 +280,40 @@ function setupSearch() {
   });
 }
 
-async function loadUser() {
-  /** @type {{ username: string } | null} */
-  let user = null;
-  try {
-    const response = await fetch('/api/user');
-    if (response.ok) user = await response.json();
-  } catch {
-    // Treat as logged out; user stays null.
-  }
+/** Keyboard support for the side menu: arrows, Home and End move between items. */
+function setupMenu() {
+  const menu = document.getElementById('menu');
+  if (!menu) return;
+  const items = () =>
+    /** @type {HTMLElement[]} */ ([
+      ...menu.querySelectorAll('[role=menuitem]:not([hidden])'),
+    ]);
 
-  const show = (/** @type {string} */ testId, /** @type {boolean} */ visible) => {
-    const node = document.querySelector(`[data-testid=${testId}]`);
-    if (node instanceof HTMLElement) node.hidden = !visible;
-  };
-
-  if (user) {
-    for (const selector of ['header', '#menu']) {
-      const node = document.querySelector(selector);
-      if (node) node.replaceWith(node.cloneNode(true));
+  // Move focus to the first item once the menu has finished sliding in.
+  menu.addEventListener('toggle', (event) => {
+    if (/** @type {ToggleEvent} */ (event).newState !== 'open') return;
+    const focusFirst = () => items()[0]?.focus();
+    if (menu.getAnimations().length > 0) {
+      menu.addEventListener('animationend', focusFirst, { once: true });
+    } else {
+      requestAnimationFrame(focusFirst);
     }
-    const name = document.querySelector('[data-testid=user-name]');
-    if (name) name.textContent = `Hi, ${user.username}`;
-    render();
-  }
+  });
 
-  show('user-name', !!user);
-  show('orders-link', !!user);
-  show('logout-sidebar-link', !!user);
-  show('login-sidebar-link', !user);
-  show('place-order', !!user);
+  menu.addEventListener('keydown', (event) => {
+    const list = items();
+    const current = list.indexOf(/** @type {HTMLElement} */ (document.activeElement));
+    /** @type {Record<string, number>} */
+    const targets = {
+      ArrowDown: current + 1,
+      ArrowUp: current - 1,
+      Home: 0,
+      End: list.length - 1,
+    };
+    if (!(event.key in targets)) return;
+    event.preventDefault();
+    list[(targets[event.key] + list.length) % list.length]?.focus();
+  });
 }
 
 async function loadOrders() {
@@ -363,7 +367,7 @@ async function loadOrders() {
 }
 
 render();
-loadUser();
+setupMenu();
 
 if (document.getElementById('product-list')) {
   const productsLoaded = loadProducts().then(setupSearch);

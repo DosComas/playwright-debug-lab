@@ -26,9 +26,11 @@ test.describe('logged out', () => {
 });
 
 test.describe('logged in', () => {
-  test('logout', async ({ page }) => {
-    await page.getByTestId('open-menu').click();
-    await page.getByTestId('logout-sidebar-link').click();
+  test('logout', { tag: '@a11y' }, async ({ page }) => {
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('End');
+    await page.keyboard.press('Enter');
 
     await expect(page.getByTestId('login-button'), 'Should be logged out').toBeVisible();
   });
@@ -80,7 +82,8 @@ test.describe('logged in', () => {
 });
 
 test('orders', async ({ page }) => {
-  await page.getByTestId('orders-link').click();
+  await page.getByTestId('open-menu').click();
+  await page.getByTestId('orders-sidebar-link').click();
 
   // Goal: the latest order summary at the top matches its row in the table.
   // 1. Read the latest order number and total from the summary.

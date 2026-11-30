@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>STORE</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="cart.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <button popovertarget="menu" aria-haspopup="menu" data-testid="open-menu">
+        Open Menu
+      </button>
+      <span class="user-name" data-testid="user-name" data-auth="user" hidden></span>
+      <div class="header-right">
+        <a href="/cart.html" data-testid="shopping-cart-link"
+          >Cart <span class="badge" data-testid="shopping-cart-badge" hidden></span
+        ></a>
+      </div>
+    </header>
+    <nav id="menu" popover role="menu" aria-label="Main menu">
+      <a href="/inventory.html" role="menuitem" data-testid="products-sidebar-link"
+        >Products</a
+      >
+      <a
+        href="/orders.html"
+        role="menuitem"
+        data-testid="orders-sidebar-link"
+        data-auth="user"
+        hidden
+        >Orders</a
+      >
+      <a href="/" role="menuitem" data-testid="login-sidebar-link" data-auth="guest"
+        >Login</a
+      >
+      <a
+        href="/logout"
+        role="menuitem"
+        data-testid="logout-sidebar-link"
+        data-auth="user"
+        hidden
+        >Logout</a
+      >
+    </nav>
+
+    <main class="order-complete" data-testid="order-confirmation">
+      <div class="order-complete-icon">✅</div>
+      <h1 data-testid="title">Thank you for your order!</h1>
+      <a href="/inventory.html" class="link-button" data-testid="back-to-products"
+        >Back to Products</a
+      >
+    </main>
+  </body>
+</html>

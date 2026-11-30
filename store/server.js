@@ -18,7 +18,6 @@ function randomDelay(/** @type {number} */ min, /** @type {number} */ max) {
 function productsDelay() {
   return Math.random() < 0.35 ? randomDelay(0, 30) : randomDelay(250, 900);
 }
-const USER_DELAY = [200, 999];
 const CART_READ_DELAY = [100, 600];
 const CART_WRITE_DELAY = [50, 800];
 const PAYMENT_SESSION_DELAY = [400, 999];
@@ -91,6 +90,24 @@ function currentUser(/** @type {http.IncomingMessage} */ req) {
   const match = /(?:^|;\s*)session=([^;]+)/.exec(req.headers.cookie || '');
   const username = match ? sessions.get(match[1]) : undefined;
   return username && USERS[username] ? { username } : null;
+}
+
+const escapeHtml = (/** @type {string} */ text) =>
+  text.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
+
+/**
+ * Pages are served for logged-out visitors as written. For a logged-in user, show the
+ * elements marked `data-auth="user" hidden`, hide those marked `data-auth="guest"` and
+ * fill in the greeting.
+ */
+function renderForUser(/** @type {string} */ html, /** @type {string} */ username) {
+  return html
+    .replace(/\sdata-auth="user"\s+hidden/g, ' data-auth="user"')
+    .replace(/\sdata-auth="guest"/g, ' data-auth="guest" hidden')
+    .replace(
+      /(data-testid="user-name"[^>]*>)(<\/span>)/,
+      `$1Hi, ${escapeHtml(username)}$2`,
+    );
 }
 
 function readJson(/** @type {http.IncomingMessage} */ req) {
@@ -284,25 +301,6 @@ http
       return;
     }
 
-    if (url.pathname === '/api/user') {
-      const user = currentUser(req);
-      setTimeout(
-        () => {
-          if (!user) {
-            res
-              .writeHead(401, { 'Content-Type': 'application/json' })
-              .end('{"error":"Not logged in"}');
-            return;
-          }
-          res
-            .writeHead(200, { 'Content-Type': 'application/json' })
-            .end(JSON.stringify({ username: user.username }));
-        },
-        randomDelay(USER_DELAY[0], USER_DELAY[1]),
-      );
-      return;
-    }
-
     if (url.pathname === '/api/order-history') {
       const user = currentUser(req);
       setTimeout(
@@ -347,12 +345,9 @@ http
       res.writeHead(200, {
         'Content-Type': TYPES[path.extname(fullPath)] || 'text/plain',
       });
-      if (path.extname(fullPath) === '.html' && currentUser(req)) {
-        res.end(
-          String(data)
-            .replace('data-testid="orders-link" hidden', 'data-testid="orders-link"')
-            .replace('data-testid="place-order" hidden', 'data-testid="place-order"'),
-        );
+      const user = currentUser(req);
+      if (path.extname(fullPath) === '.html' && user) {
+        res.end(renderForUser(String(data), user.username));
         return;
       }
       res.end(data);

@@ -1,9 +1,9 @@
-# pw-flaky-lab
+# playwright-debug-lab
 
 A small practice lab for finding and fixing unreliable Playwright tests.
 
-It contains a demo store (`pw-flaky-lab-app/`) and a test suite (`tests/`). The tests come
-in three kinds:
+It contains a demo store (`store/`) and a test suite (`tests/`). The tests come in three
+kinds:
 
 - **Flaky:** pass most of the time, but fail now and then.
 - **Broken:** fail every time.

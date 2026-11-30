@@ -27,14 +27,14 @@ export default [
 
   // Demo app: browser scripts
   {
-    files: ['pw-flaky-lab-app/**/*.js'],
-    ignores: ['pw-flaky-lab-app/server.js'],
+    files: ['store/**/*.js'],
+    ignores: ['store/server.js'],
     languageOptions: { sourceType: 'script', globals: globals.browser },
   },
 
   // Demo app: Node server (CommonJS)
   {
-    files: ['pw-flaky-lab-app/server.js'],
+    files: ['store/server.js'],
     languageOptions: { sourceType: 'commonjs', globals: globals.node },
     rules: { '@typescript-eslint/no-require-imports': 'off' },
   },

@@ -625,7 +625,8 @@ li.cart-item {
   border-radius: 6px;
   font-weight: 500;
 }
-#menu a:hover {
+#menu a:hover,
+#menu a:focus {
   background: var(--bg);
   color: var(--accent-dark);
 }
