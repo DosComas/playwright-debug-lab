@@ -32,6 +32,7 @@ test.describe('logged in', () => {
     await page.keyboard.press('End');
     await page.keyboard.press('Enter');
 
+    await expect(page, 'Should be on the login page').toHaveURL('/');
     await expect(page.getByTestId('login-button'), 'Should be logged out').toBeVisible();
   });
 
@@ -40,9 +41,10 @@ test.describe('logged in', () => {
 
     await page.getByTestId('search').fill(shirt.name);
 
-    await expect(page.getByTestId('search-count'), 'Should find 1 result').toHaveText(
-      `1 result for "${shirt.name}"`,
-    );
+    await expect(
+      page.getByTestId('search-count'),
+      'Should find only one result',
+    ).toHaveText(`1 result for "${shirt.name}"`);
     await expect(
       page.getByTestId('inventory-item-name'),
       'Should show only that product',
